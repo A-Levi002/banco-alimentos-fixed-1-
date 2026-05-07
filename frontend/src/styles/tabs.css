@@ -1,0 +1,60 @@
+.tabs-container {
+  position: fixed;
+  top: 52px;
+  left: 0; right: 0;
+  height: 44px;
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--nav-border);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 2px;
+  z-index: 999;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  white-space: nowrap;
+}
+
+.tabs-container::-webkit-scrollbar { display: none; }
+
+.tab {
+  padding: 4px 10px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.64rem;
+  font-weight: 500;
+  color: var(--text2);
+  cursor: pointer;
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.25s;
+  background: transparent;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tab:hover { color: var(--text); background: var(--tag-active-bg); border-color: var(--border); }
+.tab.active { color: var(--accent); border-color: var(--accent); background: var(--tag-active-bg); text-shadow: var(--glow); }
+
+.tab i { font-size: 0.7rem; }
+
+.tab-badge {
+  background: var(--accent);
+  color: #000;
+  padding: 0 4px;
+  font-size: 0.54rem;
+  font-weight: 700;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+@media (max-width: 768px) {
+  .tabs-container { padding: 0 8px; height: 40px; top: 48px; }
+  .tab { padding: 3px 7px; font-size: 0.58rem; letter-spacing: 0.5px; }
+  .tab i { font-size: 0.6rem; }
+}
